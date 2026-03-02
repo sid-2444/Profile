@@ -1,0 +1,257 @@
+/* =========================
+   ROOT VARIABLES
+========================= */
+
+:root {
+  --bg: #f4f7fa;
+  --text: #111827;
+  --primary: #6c63ff;
+  --card: #ffffff;
+  --section-bg: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+}
+
+body.dark {
+  --bg: #0b1120;
+  --text: #f1f5f9;
+  --primary: #8b5cf6;
+  --card: #1e293b;
+  --section-bg: #0f172a;
+  --nav-bg: rgba(15, 23, 42, 0.85);
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  transition: background-color 0.4s ease,
+              color 0.4s ease,
+              border-color 0.4s ease,
+              transform 0.3s ease;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 10%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  backdrop-filter: blur(12px);
+  background: var(--nav-bg);
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.navbar nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+  position: relative;
+}
+
+.navbar nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+.navbar nav a:hover::after {
+  width: 100%;
+}
+
+.navbar button {
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.navbar button:hover {
+  transform: scale(1.1);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+  color: white;
+  background: linear-gradient(135deg, var(--primary), #3f3dff);
+}
+
+.hero h1 {
+  font-size: 48px;
+}
+
+.hero h2 {
+  margin-top: 10px;
+  font-weight: 400;
+}
+
+.hero p {
+  margin-top: 15px;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 28px;
+  background: white;
+  color: #3f3dff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: 600;
+}
+
+.btn:hover {
+  transform: scale(1.08);
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+  padding: 120px 10%;
+  text-align: center;
+  background: var(--section-bg);
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+/* =========================
+   PROJECT GRID
+========================= */
+
+.project-grid {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.project-card {
+  background: var(--card);
+  color: var(--text);
+  width: 300px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark mode stronger shadow */
+body.dark .project-card {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--card);
+  color: var(--text);
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+.fade-in {
+  opacity: 0;
+  animation: fadeUp 1s forwards;
+}
+
+.delay { animation-delay: 0.3s; }
+.delay2 { animation-delay: 0.6s; }
+.delay3 { animation-delay: 0.9s; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1s;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .project-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .navbar {
+    padding: 15px 5%;
+  }
+}
